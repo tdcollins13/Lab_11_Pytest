@@ -25,3 +25,17 @@ def test_adjust_rotation_with_negative_input():
 def test_adjust_rotation_with_string_input():
     with pytest.raises(TypeError):
         adjust_rotation("abc")
+
+def test_adjust_rotation_with_edge_case_input():
+    assert adjust_rotation(0) == 0
+    assert adjust_rotation(360) == 0
+    assert adjust_rotation(720) == 0
+
+def test_adjust_rotation_with_float_input():
+    assert adjust_rotation(460.0) == 100.0
+    assert adjust_rotation(100.5) == 100.5
+    assert adjust_rotation(-45.5) == 314.5
+
+def test_adjust_rotation_with_no_input():
+    with pytest.raises(TypeError):
+        adjust_rotation()
